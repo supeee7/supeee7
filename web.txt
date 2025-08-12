@@ -1,0 +1,287 @@
+<!--
+Simple single-file website (HTML + CSS + small JS)
+How to use:
+1. Open this file in a browser (double-click or drag into browser).
+2. Edit text, sections, and images directly in this file.
+3. Replace placeholder images (unsplash.it) and contact email.
+
+Features included:
+- Responsive header + mobile menu
+- Hero section with CTA
+- About / Features / Projects / Contact sections
+- Simple contact form (front-end only)
+- Smooth scroll and minimal JS
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Website — Simple One-file Template</title>
+  <meta name="description" content="A clean, responsive single-file website template." />
+
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#6ee7b7; /* mint */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1100px;
+      --gap:24px;
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,#071023 0%, #041025 100%);color:#e6eef3;line-height:1.5}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:32px}
+
+    /* Header */
+    header{backdrop-filter: blur(6px);position:sticky;top:12px;border-radius:18px;padding:12px 18px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));margin-bottom:28px;}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;letter-spacing:0.4px}
+    nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:10px}
+    nav a:hover{color:var(--accent);background:var(--glass)}
+
+    .btn{background:linear-gradient(90deg, var(--accent), #34d399);color:#042024;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0}
+    .hero h1{font-size: clamp(26px, 4vw, 44px);margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+    /* Features */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:18px}
+    .feature{padding:18px;border-radius:12px;background:var(--card)}
+    .feature h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .proj{border-radius:12px;overflow:hidden;background:var(--card)}
+    .proj img{width:100%;height:160px;object-fit:cover;display:block}
+    .proj .pinfo{padding:12px}
+
+    /* Contact */
+    .cols{display:grid;grid-template-columns:1fr 420px;gap:28px}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px}
+
+    footer{margin-top:40px;padding:28px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero,.cols{grid-template-columns:1fr}
+      .grid,.projects{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      header{padding:10px}
+      nav ul{display:none}
+      .mobile-toggle{display:inline-block}
+      .grid,.projects{grid-template-columns:1fr}
+      .hero{gap:20px}
+    }
+
+    .mobile-toggle{display:none;background:transparent;border:0;color:var(--muted);font-weight:700}
+    .nav-mobile{display:none}
+    .nav-mobile.open{display:block;margin-top:12px}
+
+    a.logo{display:flex;gap:10px;align-items:center}
+    .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 6px 24px rgba(52,211,153,0.14)}
+
+    /* small helpers */
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a href="#" class="logo"><span class="dot"></span><span class="brand">YourName</span></a>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="btn" href="#contact">Get in touch</a>
+          <button class="mobile-toggle" aria-label="menu" onclick="toggleMobileNav()">☰</button>
+        </div>
+      </div>
+      <div id="mobileNav" class="nav-mobile"></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Hi — I'm Your Name. I build things on the web.</h1>
+          <p class="muted">A clean starter template you can edit. Use this single-file website for a portfolio, small business, or landing page.</p>
+          <p style="margin:0 0 18px">Quick links: <a href="#projects">projects</a> · <a href="#contact">contact</a></p>
+          <div style="display:flex;gap:12px;align-items:center">
+            <a class="btn" href="#projects">See projects</a>
+            <a class="small" href="#about">Learn more →</a>
+          </div>
+
+          <div class="card" style="margin-top:22px">
+            <div class="grid">
+              <div class="feature"><h3>Fast</h3><p class="muted">Optimised layout, minimal assets — loads quickly.</p></div>
+              <div class="feature"><h3>Responsive</h3><p class="muted">Looks great on phone, tablet, and desktop.</p></div>
+              <div class="feature"><h3>One file</h3><p class="muted">Easy to edit and share — just send the .html file.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="margin-top:0">Contact</h3>
+            <p class="muted">Want your own version? Edit this file or tell me what to change and I’ll update it.</p>
+            <p style="margin:12px 0"><strong>Email:</strong> your@email.com</p>
+            <p class="small">Or scroll down to send a quick message with the form.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div style="margin-top:18px" class="card">
+          <h2>About</h2>
+          <p class="muted">Write a short paragraph about yourself or your business here. Mention skills, technologies, or what makes you different.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h2>Projects</h2>
+        <div id="projects" class="projects" style="margin-top:12px">
+          <article class="proj">
+            <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=1200&q=60&auto=format&fit=crop" alt="project image">
+            <div class="pinfo">
+              <h3>Project One</h3>
+              <p class="muted">Short description of the project — tech used, purpose, or link to demo.</p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=60&auto=format&fit=crop" alt="project image">
+            <div class="pinfo">
+              <h3>Project Two</h3>
+              <p class="muted">Short description of the project — tech used, purpose, or link to demo.</p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img src="https://images.unsplash.com/photo-1526378726066-7f19b6e8f6b0?w=1200&q=60&auto=format&fit=crop" alt="project image">
+            <div class="pinfo">
+              <h3>Project Three</h3>
+              <p class="muted">Short description of the project — tech used, purpose, or link to demo.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section style="margin-top:28px">
+        <h2>Skills & Services</h2>
+        <div class="grid" style="margin-top:12px">
+          <div class="feature"><h3>Web Design</h3><p class="muted">Responsive layouts, visual polish, UX basics.</p></div>
+          <div class="feature"><h3>Frontend</h3><p class="muted">HTML, CSS, JavaScript — small apps and interactions.</p></div>
+          <div class="feature"><h3>Deployment</h3><p class="muted">How to host on GitHub Pages, Netlify, or Vercel.</p></div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <h2>Contact</h2>
+        <div class="card cols" style="margin-top:12px">
+          <div>
+            <p class="muted">Fill this form to compose a quick message. This template does not send emails by itself — you can connect to a server or use a service like Formspree or Netlify Forms.</p>
+            <form id="contactForm" onsubmit="handleForm(event)">
+              <div style="margin-bottom:12px">
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="Your name">
+              </div>
+              <div style="margin-bottom:12px">
+                <label for="email">Email</label>
+                <input id="email" name="email" placeholder="you@example.com">
+              </div>
+              <div style="margin-bottom:12px">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="What do you want to say?"></textarea>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center">
+                <button class="btn" type="submit">Send message</button>
+                <span id="formStatus" class="small" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h3>Other ways to reach me</h3>
+              <p class="muted">Email: your@email.com<br>Twitter: @yourhandle</p>
+              <p class="small">Tip: To make the form live, use a form backend or an email service provider.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p class="small">© <span id="year"></span> Your Name — Built with a simple template.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Small interactive helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMobileNav(){
+      const el = document.getElementById('mobileNav');
+      if(!el.classList.contains('open')){
+        el.classList.add('open');
+        el.innerHTML = `<div class=\"card\" style=\"padding:10px\"><a href=\"#about\">About</a><br><a href=\"#projects\">Projects</a><br><a href=\"#contact\">Contact</a></div>`
+      } else {
+        el.classList.remove('open');
+        el.innerHTML = '';
+      }
+    }
+
+    function handleForm(e){
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){
+        status.textContent = 'Please fill all fields.';
+        return;
+      }
+      status.textContent = 'Thanks! This demo form does not send yet.';
+      // To make it live, you could POST to a server endpoint or use a service.
+      setTimeout(()=>status.textContent = 'Message saved locally (demo).',1200)
+    }
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
